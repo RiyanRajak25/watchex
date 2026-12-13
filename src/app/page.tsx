@@ -1,4 +1,4 @@
-import { getTrending, getPopular, getTopRated } from "@/lib/tmdb";
+import { getTrending, getPopular, getTopRated, getVideos } from "@/lib/tmdb";
 import HeroBanner from "@/components/HeroBanner";
 import MediaCarousel from "@/components/MediaCarousel";
 
@@ -17,14 +17,13 @@ export default async function Home() {
     (response) => Array.isArray(response?.results) && response.results.length > 0
   );
   
-  // Fetch full details for the hero items to get their background video trailers
+  // Fetch lightweight trailer metadata for the hero items
   const heroItems = await Promise.all(
     rawHeroItems.map(async (item: any) => {
       const type = item.media_type === 'tv' ? 'tv' : 'movie';
       try {
-        const { getDetails } = await import('@/lib/tmdb');
-        const details = await getDetails(type, item.id);
-        return { ...item, videos: details?.videos };
+        const videos = await getVideos(type, item.id);
+        return { ...item, videos };
       } catch {
         return item;
       }

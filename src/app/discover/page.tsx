@@ -26,14 +26,14 @@ export default async function DiscoverPage({
 }: {
   searchParams: { q?: string; genre?: string; type?: string }
 }) {
-  const query   = searchParams.q || ''
+  const query   = (searchParams.q || '').trim().slice(0, 100)
   const genre   = searchParams.genre || 'All'
-  const type    = (searchParams.type as 'movie' | 'tv') || 'movie'
+  const type    = searchParams.type === 'tv' ? 'tv' : 'movie'
   const genreId = GENRE_MAP[genre]?.id ?? 0
 
   let results: any
   if (query) {
-    results = await searchMedia(query.trim().toLowerCase(), 1)
+    results = await searchMedia(query.toLowerCase(), 1)
   } else if (genreId > 0) {
     results = await fetchTMDB(`/discover/${type}`, {
       with_genres: String(genreId),

@@ -25,6 +25,7 @@ export default function MovieCard({ media }: { media: MediaProps }) {
   return (
     <Link
       href={`/${isTV ? 'tv' : 'movie'}/${media.id}`}
+      prefetch={false}
       aria-label={`View ${title} details`}
       className="group flex w-[150px] flex-shrink-0 flex-col gap-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black sm:w-[170px] md:w-[190px] lg:w-[200px]"
     >

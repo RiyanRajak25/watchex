@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(req: Request) {
   try {
     const { token } = await req.json()
@@ -13,6 +15,7 @@ export async function POST(req: Request) {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: `secret=${secretKey}&response=${token}`,
+      cache: 'no-store',
     })
 
     const data = await verifyRes.json()

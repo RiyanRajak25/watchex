@@ -28,10 +28,8 @@ export function SearchInput({ initialQuery }: { initialQuery: string }) {
     const handler = setTimeout(() => {
       if (normalized !== '' && normalized !== initialQuery.toLowerCase()) {
         router.push(`/discover?q=${encodeURIComponent(normalized)}`)
-        router.refresh()
       } else if (normalized === '' && initialQuery !== '') {
         router.push(`/discover`)
-        router.refresh()
       }
     }, 500)
     return () => clearTimeout(handler)
@@ -62,7 +60,7 @@ export function SearchInput({ initialQuery }: { initialQuery: string }) {
       {/* Clear button */}
       {text && (
         <button
-          onClick={() => { setText(''); router.push('/discover'); router.refresh(); inputRef.current?.focus() }}
+          onClick={() => { setText(''); router.push('/discover'); inputRef.current?.focus() }}
           className="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-white transition-colors"
           aria-label="Clear search"
         >

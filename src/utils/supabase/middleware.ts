@@ -6,6 +6,12 @@ export async function updateSession(request: NextRequest) {
     request,
   })
 
+  // Skip Supabase auth roundtrip for anonymous visitors/crawlers without session cookies
+  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith('sb-'))
+  if (!hasAuthCookie) {
+    return supabaseResponse
+  }
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,

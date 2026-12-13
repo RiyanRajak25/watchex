@@ -1,6 +1,7 @@
 import { getDetails } from "@/lib/tmdb";
 import { getImageUrl } from "@/lib/tmdb-utils";
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import Player from '@/components/Player';
 import MediaCarousel from '@/components/MediaCarousel';
 import WatchlistButton from '@/components/WatchlistButton';
@@ -8,24 +9,17 @@ import Comments from '@/components/Comments';
 import CastCarousel from '@/components/CastCarousel';
 import TrailerButton from '@/components/TrailerButton';
 import StarRating from '@/components/StarRating';
-import { createClient } from '@supabase/supabase-js';
-import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
 export default async function TVDetails({ params }: { params: { id: string } }) {
+  if (!/^\d+$/.test(params.id)) notFound();
   const media = await getDetails('tv', params.id);
-  const title = media.name;
+  if (!media || !media.id) notFound();
+
+  const title = media.name || media.title;
   const year = (media.first_air_date || '').split('-')[0];
   const runtime = media.episode_run_time?.[0] || 0;
-
-  // Fetch pSEO articles for this tv show
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '');
-  const { data: generatedArticles } = await supabase
-    .from('generated_articles')
-    .select('title, article_slug')
-    .eq('movie_id', parseInt(params.id, 10))
-    .eq('media_type', 'tv');
   
   return (
     <main className="min-h-screen bg-background pb-20">
@@ -88,29 +82,6 @@ export default async function TVDetails({ params }: { params: { id: string } }) 
             {/* Recommendations */}
             <div className="-mx-4 md:mx-0">
               <MediaCarousel title="You Might Also Like" items={media.recommendations?.results || []} />
-            </div>
-            
-            {/* pSEO Internal Linking Mesh */}
-            <div className="flex flex-col gap-6">
-              {/* Generated Article Links */}
-              {generatedArticles && generatedArticles.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {generatedArticles.map((article) => (
-                    <Link 
-                      key={article.article_slug}
-                      href={`/tv/${params.id}/${article.article_slug}`}
-                      className="group p-5 bg-white/5 border border-white/10 rounded-2xl hover:border-accent/30 hover:bg-accent/5 transition-all duration-300"
-                    >
-                      <div className="text-xs text-accent uppercase font-semibold tracking-wider mb-2">
-                        {article.article_slug.replace(/-/g, ' ')}
-                      </div>
-                      <h4 className="text-white font-heading font-bold group-hover:text-accent transition-colors line-clamp-2">
-                        {article.title}
-                      </h4>
-                    </Link>
-                  ))}
-                </div>
-              )}
             </div>
 
             {/* Discussion */}
