@@ -239,6 +239,12 @@ export default function Player(props: PlayerProps) {
             USE VIP 1 FOR BEST EXPERIENCE !!
           </p>
         </div>
+
+        <p role="note" className="mx-auto max-w-3xl text-center text-xs leading-5 text-white/60">
+          Third-party players may open unwanted pop-ups or redirect tabs. Keep your browser&apos;s
+          pop-up protection enabled, close unexpected tabs, and consider a reputable
+          content-blocking extension.
+        </p>
       </div>
     </Tooltip.Provider>
   )
