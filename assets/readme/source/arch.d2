@@ -1,0 +1,29 @@
+direction: down
+
+client: "1. Browser & Cinematic UI (src/components/*)" {
+  grid-columns: 2
+  grid-gap: 14
+  hero: "HeroBanner + TrailerModal"
+  player: "Player.tsx (4 Unsandboxed Iframe Players)"
+  discover: "Discover + GlobalSearch"
+  motion: "WebGLShaders + GSAP + WatchBot"
+}
+
+app: "2. Next.js 14 App Router & Edge Middleware (src/middleware.ts)" {
+  grid-columns: 2
+  grid-gap: 18
+  ssr: "11 SSR/ISR Page Routes\n/ · /discover · /movie/[id] · /tv/[id] · /movies-like"
+  api: "10 REST Endpoints (/api/*)\nchat · history · watchlist · rating · comments · stream"
+}
+
+services: "3. External Services, Media Embeds & Persistence" {
+  grid-columns: 2
+  grid-gap: 14
+  tmdb: "TMDB API v3\nMetadata, Videos & Posters"
+  embeds: "2embed · vidsrc v2/v3 · vidking\nUnsandboxed Video Streams"
+  supa: "Supabase PostgreSQL\nAuth + 10 RLS Tables"
+  gemini: "Gemini Flash + Turnstile\nRiyanBot AI & Bot Shield"
+}
+
+client -> app: "SSR Hydration, Session Refresh & /api/* Fetches"
+app -> services: "TMDB Fetch · Supabase Writes · Gemini Chat · Embed Routing"

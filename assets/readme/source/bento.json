@@ -1,0 +1,53 @@
+{
+  "eyebrow": "STREAMING & ARCHITECTURE SUITE",
+  "title": "Six Core Engines Powering WatchEX",
+  "cols": 2,
+  "cardHeight": 176,
+  "palette": {
+    "bg": "#050505",
+    "card": "#0F0F13",
+    "border": "#222634",
+    "fg": "#EDEDED",
+    "muted": "#9CA3AF",
+    "accent": "#00E5FF",
+    "accent2": "#FF5A00"
+  },
+  "cards": [
+    {
+      "tag": "01 PLAYER",
+      "title": "4 Unsandboxed Embed Sources",
+      "body": "Switches live across 2embed.cc, vidsrc v2, vidsrc v3, and vidking with zero sandbox blocks.",
+      "accent": "#00E5FF"
+    },
+    {
+      "tag": "02 TMDB",
+      "title": "Live Discovery & Media Tree",
+      "body": "Server-side TMDB v3 trending, 13-genre filter chips, casts, recommendations, and Multi-Search.",
+      "accent": "#FF5A00"
+    },
+    {
+      "tag": "03 RIYANBOT",
+      "title": "Gemini Cinema Concierge",
+      "body": "Radix Popover chat backed by /api/chat calling Gemini Flash with conversation history.",
+      "accent": "#00E5FF"
+    },
+    {
+      "tag": "04 pSEO",
+      "title": "ISR Long-Tail Content Mesh",
+      "body": "On-demand /movie/[id]/[slug] & /movies-like/[slug] pages with FAQ, Movie & Breadcrumb JSON-LD.",
+      "accent": "#FF5A00"
+    },
+    {
+      "tag": "05 SUPABASE",
+      "title": "Auth, History & RLS Schema",
+      "body": "Email + Google OAuth protected by Cloudflare Turnstile across 10 Postgres tables and triggers.",
+      "accent": "#00E5FF"
+    },
+    {
+      "tag": "06 MOTION",
+      "title": "WebGL Shaders, GSAP & Lenis",
+      "body": "Custom Three.js displacement posters, GSAP monochrome curtain splash, and smooth scroll.",
+      "accent": "#FF5A00"
+    }
+  ]
+}

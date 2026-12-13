@@ -1,0 +1,28 @@
+{
+  "title": "Verified WatchEX Runtime Stack",
+  "subtitle": "Next.js 14 App Router, Supabase PostgreSQL, Three.js WebGL, GSAP & Gemini AI",
+  "cols": 4,
+  "palette": {
+    "bg": "#050505",
+    "card": "#0F0F13",
+    "border": "#222634",
+    "fg": "#EDEDED",
+    "muted": "#9CA3AF",
+    "accent": "#00E5FF",
+    "accent2": "#FF5A00"
+  },
+  "items": [
+    { "name": "Next.js 14", "slug": "nextdotjs", "role": "App Router SSR", "color": "#EDEDED" },
+    { "name": "React 18", "slug": "react", "role": "Client & Server UI" },
+    { "name": "TypeScript", "slug": "typescript", "role": "Strict Interfaces" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss", "role": "Glass & Tokens" },
+    { "name": "Supabase", "slug": "supabase", "role": "Auth & 10 Tables" },
+    { "name": "Three.js", "slug": "threedotjs", "role": "WebGL Shaders", "color": "#00E5FF" },
+    { "name": "GSAP + Scroll", "slug": "greensock", "role": "Motion & Splash" },
+    { "name": "Framer Motion", "slug": "framer", "role": "Sticky & Modals" },
+    { "name": "Gemini AI", "slug": "googlegemini", "role": "RiyanBot Chat" },
+    { "name": "Cloudflare", "slug": "cloudflare", "role": "Turnstile Guard" },
+    { "name": "Radix UI", "slug": "radixui", "role": "Accessible Dialogs", "color": "#EDEDED" },
+    { "name": "Vercel", "slug": "vercel", "role": "Edge Hosting", "color": "#EDEDED" }
+  ]
+}

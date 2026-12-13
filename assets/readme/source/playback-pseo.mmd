@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph Watch ["Stage 1 · Playback & User State"]
+        direction LR
+        MEDIA["/movie/:id & /tv/:id\nTMDB Details & Cast"] --> SWITCH["Player.tsx (4 Servers)\nNo Sandbox Attribute"] --> TRACK["User State APIs\nhistory · watchlist · rating · comments"]
+    end
+
+    subgraph Growth ["Stage 2 · Programmatic SEO & Discovery"]
+        direction LR
+        CACHE["movie_cache & articles\nSupabase Tables"] --> ISR["ISR Deep-Dive Pages\n/:type/:id/:slug & /movies-like"] --> SCHEMA["JSON-LD + Sitemap\nMovie · FAQ · Breadcrumb · /sitemap.xml"]
+    end
+
+    AI["RiyanBot AI (/api/chat · Gemini Flash)\nContext-Aware Watch Recommendations"]
+
+    Watch --> CACHE
+    AI -.->|"Suggests Titles"| Watch
