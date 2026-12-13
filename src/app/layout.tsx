@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "WatchEX | Stream Anything",
   description: "Next-generation Cinematic streaming platform powered by TMDB.",
   icons: {
-    icon: '/logo.png',
+    icon: '/icon.svg',
   },
 };
 
