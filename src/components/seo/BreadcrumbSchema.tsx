@@ -8,6 +8,8 @@
  * Home > Movies Like > Inception > Ending Explained
  */
 
+import { SITE_URL } from '@/lib/site';
+
 interface BreadcrumbItem {
   name: string;
   href: string;
@@ -18,7 +20,7 @@ interface BreadcrumbSchemaProps {
   baseUrl?: string;
 }
 
-export function BreadcrumbSchema({ items, baseUrl = 'https://watchex.com' }: BreadcrumbSchemaProps) {
+export function BreadcrumbSchema({ items, baseUrl = SITE_URL }: BreadcrumbSchemaProps) {
   if (items.length === 0) return null;
 
   const schema = {

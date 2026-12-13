@@ -7,6 +7,8 @@
  * This is a Server Component — renders in the initial HTML payload for crawlers.
  */
 
+import { SITE_URL } from '@/lib/site';
+
 interface MovieSchemaProps {
   movie: {
     id: number;
@@ -33,7 +35,7 @@ interface MovieSchemaProps {
   baseUrl?: string;
 }
 
-export function MovieSchema({ movie, mediaType = 'movie', baseUrl = 'https://watchex.com' }: MovieSchemaProps) {
+export function MovieSchema({ movie, mediaType = 'movie', baseUrl = SITE_URL }: MovieSchemaProps) {
   const title = movie.title || movie.name || 'Untitled';
   const releaseDate = movie.release_date || movie.first_air_date || '';
   const director = movie.credits?.crew?.find(c => c.job === 'Director')?.name;

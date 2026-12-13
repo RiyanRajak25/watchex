@@ -34,3 +34,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Production domain and authentication
+
+Add `watchex.cv` to the Vercel project under **Settings → Domains** and configure the DNS records Vercel provides. Do not use masked URL forwarding: it embeds the Vercel site in an iframe and can break OAuth callbacks, session cookies, and deep links.
+
+Set `NEXT_PUBLIC_SITE_URL` to `https://watchex.cv` in Vercel's production environment. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://watchex.cv` and add `https://watchex.cv/auth/callback` to the allowed Redirect URLs. Also add `watchex.cv` to the Cloudflare Turnstile widget's allowed hostnames.

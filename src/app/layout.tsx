@@ -9,12 +9,14 @@ import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import { Providers } from "@/components/Providers";
 import { SplashScreen } from "@/components/SplashScreen";
+import { SITE_URL } from "@/lib/site";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 const barlow = Barlow_Condensed({ weight: ["400", "500", "600", "700"], subsets: ["latin"], variable: "--font-barlow" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "WatchEX | Stream Anything",
   description: "Next-generation Cinematic streaming platform powered by TMDB.",
   icons: {
