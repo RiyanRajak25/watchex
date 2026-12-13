@@ -148,14 +148,11 @@ export default function Player(props: PlayerProps) {
     return () => window.removeEventListener('message', handler)
   }, [])
 
-  // Anti-Redirect Protection
-  // Streaming servers (vidsrc, vidking) detect standard sandboxes and block the video.
-  // They usually do this by testing if form submissions or popups are allowed.
-  // By omitting `allow-top-navigation` but allowing the rest, we trick their detection 
-  // into thinking there is no sandbox, while physically preventing them from redirecting our app.
+  // Navigation guard while media playback is active.
+  // Embed providers block sandboxed frames, so no sandbox attribute is set on the player iframe;
+  // beforeunload helps intercept unexpected top-level redirect attempts during playback.
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      // Backup protection in case a script manages to bypass the sandbox
       e.preventDefault();
       e.returnValue = 'Are you sure you want to leave? A video is currently playing.';
       return e.returnValue;
@@ -223,12 +220,13 @@ export default function Player(props: PlayerProps) {
 
         {/* Player iframe */}
         <div className="w-full aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl relative">
-            <iframe
+          <iframe
             key={`${activeServer}-${currentSeason}-${currentEpisode}`}
             src={availableSources[activeServer]?.getUrl(props, currentSeason, currentEpisode) || ''}
+            title={`${props.mediaDetails?.title || props.mediaDetails?.name || 'Media'} — ${availableSources[activeServer]?.name || 'Player'}`}
             allowFullScreen
-            allow="autoplay; fullscreen"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-popups allow-downloads"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            referrerPolicy="origin"
             className="absolute inset-0 w-full h-full border-0"
           />
         </div>

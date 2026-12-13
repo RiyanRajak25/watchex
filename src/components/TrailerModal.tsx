@@ -4,11 +4,12 @@ import * as Dialog from '@radix-ui/react-dialog'
 
 interface TrailerModalProps {
   youtubeKey: string
+  title?: string
   isOpen: boolean
   onOpenChange: (open: boolean) => void
 }
 
-export default function TrailerModal({ youtubeKey, isOpen, onOpenChange }: TrailerModalProps) {
+export default function TrailerModal({ youtubeKey, title = 'YouTube trailer', isOpen, onOpenChange }: TrailerModalProps) {
   if (!youtubeKey) return null
 
   return (
@@ -17,12 +18,14 @@ export default function TrailerModal({ youtubeKey, isOpen, onOpenChange }: Trail
         <Dialog.Overlay className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm animate-in fade-in duration-300" />
         <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[201] w-[95vw] max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 animate-in zoom-in-95 duration-300 focus:outline-none">
           <div className="relative w-full h-full">
+            <Dialog.Title className="sr-only">{title}</Dialog.Title>
+            <Dialog.Description className="sr-only">Watch the full trailer.</Dialog.Description>
             <iframe
               src={`https://www.youtube.com/embed/${youtubeKey}?autoplay=1&rel=0`}
-              allow="autoplay; encrypted-media; fullscreen"
+              allow="autoplay; encrypted-media"
               allowFullScreen
               className="absolute inset-0 w-full h-full border-0"
-              title="YouTube Trailer"
+              title={title}
             />
             
             <Dialog.Close asChild>

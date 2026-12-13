@@ -9,13 +9,25 @@
 create extension if not exists "uuid-ossp";
 create extension if not exists "pgcrypto";
 
--- 2. Drop existing triggers if re-running
-drop trigger if exists set_updated_at on public.histories;
-drop trigger if exists set_comments_updated_at on public.comments;
-drop trigger if exists set_ratings_updated_at on public.ratings;
-drop trigger if exists set_movie_cache_updated_at on public.movie_cache;
-drop trigger if exists set_generated_articles_updated_at on public.generated_articles;
-drop trigger if exists on_auth_user_created on auth.users;
+-- 2. Drop existing triggers if re-running (safe even on fresh DB)
+do $$ begin
+  drop trigger if exists set_updated_at on public.histories;
+exception when undefined_table then null; end $$;
+do $$ begin
+  drop trigger if exists set_comments_updated_at on public.comments;
+exception when undefined_table then null; end $$;
+do $$ begin
+  drop trigger if exists set_ratings_updated_at on public.ratings;
+exception when undefined_table then null; end $$;
+do $$ begin
+  drop trigger if exists set_movie_cache_updated_at on public.movie_cache;
+exception when undefined_table then null; end $$;
+do $$ begin
+  drop trigger if exists set_generated_articles_updated_at on public.generated_articles;
+exception when undefined_table then null; end $$;
+do $$ begin
+  drop trigger if exists on_auth_user_created on auth.users;
+exception when undefined_table then null; end $$;
 
 -- 3. Trigger Function for updated_at
 create or replace function public.set_updated_at()
