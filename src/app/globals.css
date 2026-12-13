@@ -52,6 +52,22 @@ body {
   animation: progress-bar 45s linear forwards;
 }
 
+@keyframes splash-stripe-wipe {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.splash-stripe {
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: splash-stripe-wipe 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-stripe {
+    transform: scaleY(1);
+    animation: none;
+  }
+}
+
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
