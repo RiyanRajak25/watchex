@@ -49,7 +49,7 @@ body {
   to   { width: 100%; }
 }
 .animate-progress-bar {
-  animation: progress-bar 7s linear forwards;
+  animation: progress-bar 45s linear forwards;
 }
 
 @keyframes fade-up {

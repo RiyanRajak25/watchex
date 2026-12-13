@@ -1,8 +1,8 @@
-import MovieCard from './MovieCard';
+import MovieCard, { type MediaProps } from './MovieCard';
 
 interface MediaCarouselProps {
   title: string;
-  items: any[];
+  items: MediaProps[];
   viewAllLink?: string;
 }
 
@@ -10,21 +10,20 @@ export default function MediaCarousel({ title, items, viewAllLink }: MediaCarous
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="flex flex-col gap-4 py-8 w-full max-w-full overflow-hidden relative z-20">
-      <div className="flex justify-between items-end px-4 md:px-12">
-        <h2 className="text-xl md:text-3xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 uppercase tracking-widest drop-shadow-md">
+    <section className="relative z-20 flex w-full max-w-full flex-col gap-4 overflow-hidden py-7">
+      <div className="flex items-end justify-between px-5 md:px-12">
+        <h2 className="font-heading text-xl font-semibold tracking-tight text-white md:text-2xl">
           {title}
         </h2>
         {viewAllLink && (
-          <a href={viewAllLink} className="text-sm text-primary hover:text-accent transition-colors font-bold uppercase tracking-widest flex items-center gap-1 group">
-            View All <span className="group-hover:translate-x-1 transition-transform">→</span>
+          <a href={viewAllLink} className="group flex items-center gap-1 text-sm text-white/60 transition-colors hover:text-white">
+            View all <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </a>
         )}
       </div>
-      {/* We add significant padding so the 3D hover scale effect doesn't get clipped */}
-      <div className="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-12 pb-14 pt-8 scrollbar-hide snap-x">
+      <div className="scrollbar-hide flex snap-x gap-4 overflow-x-auto px-5 py-2 md:gap-5 md:px-12">
         {items.map((item) => (
-          <div key={item.id} className="snap-start py-4">
+          <div key={item.id} className="snap-start">
             <MovieCard media={item} />
           </div>
         ))}

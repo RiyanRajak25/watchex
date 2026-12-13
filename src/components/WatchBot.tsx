@@ -45,7 +45,7 @@ export default function WatchBot() {
       } else {
         throw new Error(data.error || 'RiyanBot error.')
       }
-    } catch (err: any) {
+    } catch {
       setMessages(prev => [...prev, { role: 'bot', text: `Sorry, something went wrong. Please try again!` }])
     } finally {
       setLoading(false)
@@ -57,7 +57,7 @@ export default function WatchBot() {
       <Popover.Trigger asChild>
         <button
           aria-label="Open RiyanBot"
-          className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-full shadow-[0_0_24px_rgba(232,28,255,0.5)] flex items-center justify-center z-50 hover:scale-110 active:scale-95 transition-transform"
+          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-[#111]/90 text-white shadow-lg transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {open ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-6 h-6 text-white"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -72,12 +72,12 @@ export default function WatchBot() {
           side="top"
           align="end"
           sideOffset={12}
-          className="z-50 w-[350px] md:w-[400px] h-[520px] bg-[#0d0d0f]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-3"
+          className="z-50 flex h-[520px] w-[350px] flex-col overflow-hidden rounded-lg border border-white/15 bg-[#0d0d0f] shadow-xl animate-in fade-in slide-in-from-bottom-3 md:w-[400px]"
         >
           {/* Header */}
-          <div className="p-4 border-b border-white/10 bg-gradient-to-r from-primary/20 to-accent/10 flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
-              <span className="text-white text-xs font-black">RB</span>
+          <div className="flex shrink-0 items-center gap-3 border-b border-white/10 bg-white/[0.03] p-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5">
+              <span className="text-xs font-medium text-white/80">RB</span>
             </div>
             <div>
               <p className="font-bold text-white leading-tight">RiyanBot</p>
